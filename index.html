@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TARID: Text Analysis for Research Integration and Discovery</title>
+  <meta name="description" content="TARID is a local Windows desktop application for offline text analysis, qualitative coding, statistical modeling, and APA 7 reporting on English and Thai research data.">
+  <meta name="keywords" content="TARID, Text Analysis for Research Integration and Discovery, offline text analysis, qualitative coding, mixed-methods research, APA 7 reporting, Thai text analysis, Tarid Wongvorachan">
+  <meta name="author" content="Tarid Wongvorachan">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TARID: Text Analysis for Research Integration and Discovery">
+  <meta property="og:description" content="Local Windows desktop application for offline text analysis, qualitative coding, statistical modeling, and APA 7 reporting on English and Thai research data.">
+  <meta property="og:image" content="assets/tarid_logo.png">
+  <meta property="og:site_name" content="TARID">
+  <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TARID: Text Analysis for Research Integration and Discovery",
+    "alternateName": "TARID",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Windows",
+    "softwareVersion": "2026",
+    "description": "Local Windows desktop application for offline text analysis, qualitative coding, statistical modeling, and APA 7 reporting on English and Thai research data.",
+    "url": "https://doi.org/10.5281/zenodo.24995303",
+    "downloadUrl": "https://doi.org/10.5281/zenodo.24995303",
+    "author": {
+      "@type": "Person",
+      "name": "Tarid Wongvorachan",
+      "email": "Tarid.Wongvorachan@usask.ca",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "University of Saskatchewan"
+      }
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "license": "Proprietary freeware for non-commercial academic research, teaching, and personal use"
+  }
+  </script>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+    }
+
+    .panel {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .site-logo {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      flex-shrink: 0;
+      border: 1px solid var(--border-light);
+      background-color: var(--bg-card);
+      padding: 4px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .header-summary {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--text-secondary);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #ffffff;
+      border: 1px solid var(--accent-hover);
+      padding: 9px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      margin-bottom: 16px;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-secondary:hover {
+      background-color: #e2e8f0;
+      border-color: #94a3b8;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-bottom: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      background-color: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 0.82rem;
+      word-break: break-all;
+    }
+
+    .command-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      margin: 10px 0 8px;
+    }
+
+    .command-row code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 0.84rem;
+      color: var(--text-primary);
+      overflow-x: auto;
+    }
+
+    .note-text {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .screenshot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    figure {
+      margin: 0;
+      border: 1px solid var(--border);
+      background-color: var(--bg-page);
+      display: flex;
+      flex-direction: column;
+    }
+
+    figure a {
+      display: block;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--bg-card);
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    figcaption {
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .fig-label {
+      display: block;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .apa-box {
+      border-left: 3px solid var(--border);
+      padding: 8px 12px;
+      background-color: var(--bg-page);
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .bibtex-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .bibtex-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    pre.bibtex-block {
+      margin: 0;
+      padding: 12px 14px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      color: var(--text-primary);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .info-cell {
+      border: 1px solid var(--border-light);
+      background-color: var(--bg-page);
+      padding: 12px 14px;
+    }
+
+    .info-cell h3 {
+      margin: 0 0 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .info-cell p {
+      font-size: 0.86rem;
+    }
+
+    .license-box {
+      border-top: 1px solid var(--border-light);
+      padding-top: 14px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 640px) {
+      .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .command-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="panel site-header">
+      <img src="assets/tarid_logo.png" alt="TARID official logo" width="72" height="72" class="site-logo">
+      <div>
+        <h1>TARID: Text Analysis for Research Integration and Discovery</h1>
+        <p class="header-summary">TARID is a local Windows desktop application for offline text analysis, qualitative coding, statistical modeling, and APA 7 reporting on English and Thai research data.</p>
+      </div>
+    </header>
+
+    <section class="panel" aria-labelledby="download-heading">
+      <h2 id="download-heading" class="section-title">Download and Checksum Verification</h2>
+      <p>Official installers and archives are distributed through Zenodo. All data processing runs locally on Windows without cloud dependencies or external data transmission.</p>
+      <a class="btn-primary" href="https://doi.org/10.5281/zenodo.24995303" target="_blank" rel="noopener noreferrer">Download Release on Zenodo (DOI: 10.5281/zenodo.24995303)</a>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Filename</th>
+              <th scope="col">Package Type</th>
+              <th scope="col">Size (Bytes)</th>
+              <th scope="col">SHA-256 Checksum</th>
+              <th scope="col">Copy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">TARID-Setup.exe</td>
+              <td>Windows Installer</td>
+              <td class="mono">282360570</td>
+              <td id="sha-setup" class="mono">dcbfba32a06de016ca95d8af42dfb2f6f9c57ec0397fd3d54debbd59fe3f3201</td>
+              <td><button type="button" class="btn-secondary" data-copy-target="sha-setup">Copy SHA-256</button></td>
+            </tr>
+            <tr>
+              <td class="mono">TARID-Portable.zip</td>
+              <td>Portable Archive</td>
+              <td class="mono">311409232</td>
+              <td id="sha-portable" class="mono">a6ebe43a2d39a894b5b1fd40b702ab7bd6f512fc75b645345468ce02e756ebae</td>
+              <td><button type="button" class="btn-secondary" data-copy-target="sha-portable">Copy SHA-256</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="note-text">Verify file integrity in Windows Command Prompt using the built-in certutil utility:</p>
+      <div class="command-row">
+        <code id="certutil-cmd">certutil -hashfile TARID-Setup.exe SHA256</code>
+        <button type="button" class="btn-secondary" data-copy-target="certutil-cmd">Copy Command</button>
+      </div>
+      <p class="note-text">Compare the printed digest against the SHA-256 checksum above. Replace TARID-Setup.exe with TARID-Portable.zip when checking the portable archive.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="walkthrough-heading">
+      <h2 id="walkthrough-heading" class="section-title">Sample Dataset Walkthrough</h2>
+      <p>The figures below show TARID analyzing a 36-row student transition dataset with linked qualitative interview transcripts. Select any figure to open the full-resolution image.</p>
+      <div class="screenshot-grid">
+        <figure>
+          <a href="assets/01_data_grid.png" target="_blank" rel="noopener noreferrer">
+            <img src="assets/01_data_grid.png" alt="TARID Data View displaying the 36-row student transition dataset table" width="1440" height="950" loading="lazy">
+          </a>
+          <figcaption>
+            <span class="fig-label">Figure 1. Data View</span>
+            Displays tabular records with explicit variable types (categorical, numeric, and document), row filtering, text preprocessing, and derived column tools.
+          </figcaption>
+        </figure>
+        <figure>
+          <a href="assets/04_qualitative_coding.png" target="_blank" rel="noopener noreferrer">
+            <img src="assets/04_qualitative_coding.png" alt="TARID Qualitative Coding Studio with coded interview transcript, codebook tree, and memo editor" width="1440" height="950" loading="lazy">
+          </a>
+          <figcaption>
+            <span class="fig-label">Figure 2. Qualitative Coding Studio</span>
+            Displays imported transcripts with overlapping coded text spans, a hierarchical codebook tree, document memos, and quantitization controls for mixed-methods analysis.
+          </figcaption>
+        </figure>
+        <figure>
+          <a href="assets/14_topic_modeling.png" target="_blank" rel="noopener noreferrer">
+            <img src="assets/14_topic_modeling.png" alt="TARID Topic Modeling card showing APA 7 summary table, prevalence chart, and topic correlation matrix" width="1440" height="950" loading="lazy">
+          </a>
+          <figcaption>
+            <span class="fig-label">Figure 3. Topic Modeling</span>
+            Displays parameter tuning options, an APA 7 topic summary table with U_Mass coherence, a document prevalence bar chart, and a topic correlation matrix.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="citation-heading">
+      <h2 id="citation-heading" class="section-title">Citation</h2>
+      <p>When using TARID in published research, cite the software and methodological manual using the APA 7 reference or BibTeX entry below.</p>
+      <div class="apa-box">
+        Wongvorachan, T. (2026). TEXT ANALYSIS FOR RESEARCH INTEGRATION AND DISCOVERY (TARID) User Manual and Methodological Textbook. Zenodo. <a href="https://doi.org/10.5281/zenodo.24995303" target="_blank" rel="noopener noreferrer">https://doi.org/10.5281/zenodo.24995303</a>
+      </div>
+      <div class="bibtex-header">
+        <span class="bibtex-label">BibTeX Entry</span>
+        <button type="button" class="btn-secondary" data-copy-target="bibtex-entry">Copy BibTeX</button>
+      </div>
+      <pre id="bibtex-entry" class="bibtex-block">@book{wongvorachan2026tarid,
+  author = {Wongvorachan, Tarid},
+  year = {2026},
+  title = {{TEXT ANALYSIS FOR RESEARCH INTEGRATION AND DISCOVERY (TARID) User Manual and Methodological Textbook}},
+  publisher = {Zenodo},
+  doi = {10.5281/zenodo.24995303},
+  url = {https://doi.org/10.5281/zenodo.24995303}
+}</pre>
+    </section>
+
+    <footer class="panel" aria-labelledby="contact-heading">
+      <h2 id="contact-heading" class="section-title">Feedback, Contact, and Licensing</h2>
+      <div class="info-grid">
+        <div class="info-cell">
+          <h3>User Feedback</h3>
+          <p>Submit usability feedback or methodological feature requests through the <a href="https://forms.gle/bTox874SZeVTr5S29" target="_blank" rel="noopener noreferrer">TARID Feedback Form</a>.</p>
+        </div>
+        <div class="info-cell">
+          <h3>Author and Inquiries</h3>
+          <p>Tarid Wongvorachan, Ph.D. (University of Saskatchewan; Chulalongkorn University). Direct bug reports and commercial licensing inquiries to <a href="mailto:Tarid.Wongvorachan@usask.ca">Tarid.Wongvorachan@usask.ca</a>.</p>
+        </div>
+      </div>
+      <div class="license-box">
+        <p><strong>Access Terms:</strong> Copyright 2026 Tarid Wongvorachan. All rights reserved. TARID is distributed as proprietary freeware and is free for non-commercial academic research, teaching, and personal use. Commercial use, redistribution, mirroring, modification, reverse-engineering, or rebranding is prohibited without prior written permission from the author. The software is provided as is without warranty, and third-party open-source libraries remain governed by their respective licenses.</p>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      function copyText(text, button, defaultLabel) {
+        function markCopied() {
+          button.textContent = "Copied";
+          window.setTimeout(function () {
+            button.textContent = defaultLabel;
+          }, 1800);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(markCopied, function () {
+            fallbackCopy(text, markCopied);
+          });
+        } else {
+          fallbackCopy(text, markCopied);
+        }
+      }
+
+      function fallbackCopy(text, onSuccess) {
+        var area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.left = "-9999px";
+        document.body.appendChild(area);
+        area.select();
+        try {
+          if (document.execCommand("copy")) {
+            onSuccess();
+          }
+        } finally {
+          document.body.removeChild(area);
+        }
+      }
+
+      var buttons = document.querySelectorAll("[data-copy-target]");
+      for (var i = 0; i < buttons.length; i += 1) {
+        (function (btn) {
+          var defaultLabel = btn.textContent;
+          btn.addEventListener("click", function () {
+            var targetId = btn.getAttribute("data-copy-target");
+            var el = document.getElementById(targetId);
+            if (!el) {
+              return;
+            }
+            copyText(el.textContent.trim(), btn, defaultLabel);
+          });
+        })(buttons[i]);
+      }
+    })();
+  </script>
+</body>
+</html>
